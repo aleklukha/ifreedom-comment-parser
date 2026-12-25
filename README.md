@@ -1,2 +1,23 @@
 # ifreedom-comment-parser
-comment parser for site https://ifreedom.su for downloading comments
+
+Python-скрипт для скачивания комментариев со страниц глав [ifreedom.su](https://ifreedom.su). Скрипт открывает главы в Google Chrome, раскрывает ответы, сохраняет вложенность и переходит к следующей главе.
+
+## Запуск
+
+Установите Python 3 и Google Chrome. В папке проекта установите Selenium.
+
+```sh
+python -m pip install -r requirements.txt
+```
+
+В начале `comments_parser.py` укажите адрес первой главы в переменной `start_url`. Затем запустите скрипт.
+
+```sh
+python comments_parser.py
+```
+
+## Результаты
+
+- `comments_live.txt` пополняется после каждой главы. При повторном запуске новые данные добавляются в конец файла.
+- `comments_1.txt`, `comments_2.txt` и следующие файлы содержат блоки по 100 глав. Остаток сохраняется при штатном завершении.
+- Консоль показывает текущую главу, число найденных комментариев и ссылку для перехода.
